@@ -57,7 +57,7 @@ export interface ReadWriteLockOptions {
 
 export class ReadWriteLock {
   readonly #counts: Record<LockType, number>;
-  #waiting: Lock[];
+  #waiting: Lock[] = [];
   readonly #fair: boolean;
 
   constructor(options?: ReadWriteLockOptions) {
@@ -65,7 +65,6 @@ export class ReadWriteLock {
       read: 0,
       write: 0,
     };
-    this.#waiting = [];
     this.#fair = options?.fair ?? true;
   }
 
